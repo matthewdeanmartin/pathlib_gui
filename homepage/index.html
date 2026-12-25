@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pathlib GUI | Browse, inspect and compare local files</title>
+    <meta
+      name="description"
+      content="Explore files with a Python desktop file manager. Preview JSON trees, compare files and folders, inspect archives and find duplicates in Pathlib GUI."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/pathlib_gui/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Pathlib GUI | Browse, inspect and compare local files" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/pathlib_gui/" />
+    <meta
+      property="og:description"
+      content="Explore files with a Python desktop file manager. Preview JSON trees, compare files and folders, inspect archives and find duplicates in Pathlib GUI."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/pathlib_gui/preview.png" />
+    <meta property="og:image:alt" content="Pathlib GUI | Browse, inspect and compare local files" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "pathlib_gui",
+        "url": "https://matthewdeanmartin.github.io/pathlib_gui/",
+        "description": "Explore files with a Python desktop file manager. Preview JSON trees, compare files and folders, inspect archives and find duplicates in Pathlib GUI.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "screenshot": [
+          "https://matthewdeanmartin.github.io/pathlib_gui/browse.png",
+          "https://matthewdeanmartin.github.io/pathlib_gui/compare.png"
+        ],
+        "softwareHelp": "https://pathlib-gui.readthedocs.io/en/latest/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("pathlib_gui:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 30V8h12l4 5h15v6M4 32l5-14h28l-5 14z" /></svg
+        >pathlib_gui</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://pathlib-gui.readthedocs.io/en/latest/">Read the Docs</a
+        ><a href="https://github.com/matthewdeanmartin/pathlib_gui">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Cobalt</option>
+            <option value="alt">Plum</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <div>
+          <small>Pathlib GUI &nbsp; / &nbsp; Desktop file manager</small>
+          <h1>See inside your files.<br /><em>See what changed.</em></h1>
+        </div>
+        <div>
+          <p>
+            Browse a folder, expand a JSON tree and compare two versions without leaving the window.
+            Pathlib GUI brings Python’s file tools to a Tkinter desktop app.
+          </p>
+          <a class="cta" href="#install">Get Pathlib GUI ↓</a>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Desktop screenshots">
+        <div id="switcher" hidden>
+          <button type="button" aria-pressed="true" aria-controls="browse">Browse &amp; inspect</button
+          ><button type="button" aria-pressed="false" aria-controls="compare">Compare files</button>
+        </div>
+        <figure id="browse">
+          <a href="browse.png" aria-label="Open the full-size file browser screenshot"
+            ><img
+              src="browse.png"
+              width="1240"
+              height="650"
+              alt="The Expedition folder with survey.json selected. The Preview tab displays the station, route and observations as an expandable tree."
+          /></a>
+          <figcaption>
+            Browse · Inspect a JSON file beside its folder. Select the image for full size.
+          </figcaption>
+        </figure>
+        <figure id="compare">
+          <a href="compare.png" aria-label="Open the full-size comparison screenshot"
+            ><img
+              src="compare.png"
+              width="1240"
+              height="650"
+              alt="Side-by-side diff of draft.json and survey.json. Crew size changes from four to five, the interval changes from hourly to every 30 minutes and the status becomes approved."
+          /></a>
+          <figcaption>
+            Compare · The approved survey adds one crew member and doubles the sampling frequency.
+          </figcaption>
+        </figure>
+      </section>
+      <script>
+        const switcher = document.getElementById("switcher");
+        const controls = Array.from(switcher.querySelectorAll("button"));
+        function chooseView(selected) {
+          for (const button of controls) {
+            const active = button === selected;
+            button.setAttribute("aria-pressed", String(active));
+            document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+          }
+        }
+        for (const button of controls) button.addEventListener("click", () => chooseView(button));
+        chooseView(controls[0]);
+        switcher.hidden = false;
+      </script>
+      <section class="split" id="install">
+        <div>
+          <small>01 / Install from source</small>
+          <h2>Open your first folder</h2>
+          <p>
+            Use Git, uv and Python 3.10 or later with Tkinter. The extras enable trash support and an XML
+            inspector. The final command opens the checkout and inspects its README.
+          </p>
+        </div>
+        <pre><code>git clone https://github.com/matthewdeanmartin/pathlib_gui.git
+cd pathlib_gui
+uv sync --no-dev --all-extras
+uv run --no-dev pathlib_gui inspect README.md</code></pre>
+      </section>
+      <section class="split example">
+        <div>
+          <small>02 / Try the comparison</small>
+          <h2>What changed at Lake Aurora?</h2>
+          <p>
+            Save <a download href="draft.json">draft.json</a> and
+            <a download href="survey.json">survey.json</a> in the checkout. Compare the two sample files
+            and use Next diff to step through each change.
+          </p>
+        </div>
+        <pre><code>uv run --no-dev pathlib_gui compare draft.json survey.json</code></pre>
+      </section>
+      <section>
+        <h2>Beyond file comparison</h2>
+        <details>
+          <summary>What can I inspect without extracting an archive?</summary>
+          <p>
+            Browse ZIP and TAR members and preview individual entries. Use
+            <code>uv run --no-dev pathlib_gui archive sample.zip</code> to open an archive directly.
+          </p>
+        </details>
+        <details>
+          <summary>How do I find duplicate files?</summary>
+          <p>
+            Open Duplicates and choose the folder to scan. Staged hashing narrows the list of matching
+            files. Review which copies to keep before removing any.
+          </p>
+        </details>
+        <details>
+          <summary>Which operations can I undo?</summary>
+          <p>
+            The history supports undo for recorded moves and renames. Permanent deletion cannot be undone
+            there.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/matthewdeanmartin/pathlib_gui/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/pathlib_gui">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("pathlib_gui:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>

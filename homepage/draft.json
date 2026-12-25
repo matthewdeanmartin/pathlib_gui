@@ -1,0 +1,13 @@
+{
+  "station": "Lake Aurora",
+  "route": "North ridge",
+  "crew": 4,
+  "elevation_m": 1840,
+  "observations": [
+    "wind",
+    "temperature",
+    "humidity"
+  ],
+  "schedule": "hourly",
+  "status": "draft"
+}
