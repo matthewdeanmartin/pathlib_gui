@@ -1,5 +1,7 @@
 # Pathlib Gui
 
+[Product page](https://matthewdeanmartin.github.io/pathlib_gui/)
+
 `pathlib_gui` is a Tkinter desktop app for exploring and manipulating local files with Python's standard library. It combines a file browser, metadata inspector, preview pane, diff tools, archive browser, search tools, duplicate finder, permissions editor, and operation history into one local filesystem workbench.
 
 ## What it does
