@@ -31,10 +31,26 @@ pip install pathlib_gui
 
 ### Optional extras
 
-- `pip install "pathlib_gui[trash]"` enables recycle bin / trash support via `send2trash`.
-- `pip install "pathlib_gui[xml]"` enables the XML tree inspector via `defusedxml`.
+Extras are never installed unless you name them.
 
-### Run from source
+- `pip install "pathlib_gui[trash]"` enables recycle bin / trash support via `send2trash`. Without it, only permanent delete works.
+- `pip install "pathlib_gui[xml]"` enables the XML tree inspector via `defusedxml`. Without it, XML files open as plain text.
+
+### Run from a git clone, without installing
+
+This needs only Python and tkinter: no pip, no virtual environment and no access to PyPI.
+
+```bash
+git clone https://github.com/matthewdeanmartin/pathlib_gui.git
+cd pathlib_gui
+python -m pathlib_gui
+```
+
+No git? Use **Code > Download ZIP** on GitHub, unzip it, and run the last command in that folder.
+
+### Run from source with the extras
+
+This needs [uv](https://docs.astral.sh/uv/) and access to PyPI.
 
 ```bash
 git clone https://github.com/matthewdeanmartin/pathlib_gui.git
